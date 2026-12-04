@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Life Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Top Header: Greeting, Clock & Theme Toggle -->
+    <header class="card header-card">
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle Light/Dark Mode" title="Toggle Light/Dark Mode">
+        <span id="theme-icon">🌙</span>
+        <span id="theme-label">Dark Mode</span>
+      </button>
+
+      <div class="clock-display" id="clock">00:00:00</div>
+      <div class="date-display" id="date">Loading date...</div>
+
+      <div class="greeting-row">
+        <h1 class="greeting-text" id="greeting">Good Morning</h1>
+        <button id="edit-name-btn" class="icon-btn" type="button" title="Set your name" aria-label="Set your name">
+          ✏️
+        </button>
+      </div>
+
+      <form id="name-form" class="name-form hidden">
+        <input
+          type="text"
+          id="name-input"
+          placeholder="Enter your name..."
+          maxlength="30"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        <button type="button" id="cancel-name-btn" class="btn btn-secondary btn-sm">Cancel</button>
+      </form>
+    </header>
+
+    <!-- Middle Grid: Focus Timer & To-Do List -->
+    <main class="main-grid">
+      <!-- Focus Timer Card -->
+      <section class="card timer-card" aria-labelledby="timer-heading">
+        <div class="card-header">
+          <h2 id="timer-heading">Focus Timer</h2>
+          <span class="badge" id="timer-status">Ready</span>
+        </div>
+
+        <div class="timer-display" id="timer-display">25:00</div>
+
+        <div class="timer-controls">
+          <button id="start-btn" class="btn btn-primary" type="button">Start</button>
+          <button id="stop-btn" class="btn btn-secondary" type="button">Stop</button>
+          <button id="reset-btn" class="btn btn-secondary" type="button">Reset</button>
+        </div>
+
+        <div class="timer-settings">
+          <span class="settings-label">Duration (min):</span>
+          <div class="preset-group">
+            <button type="button" class="preset-btn" data-minutes="15">15m</button>
+            <button type="button" class="preset-btn active" data-minutes="25">25m</button>
+            <button type="button" class="preset-btn" data-minutes="45">45m</button>
+          </div>
+          <form id="custom-timer-form" class="custom-timer-form">
+            <input
+              type="number"
+              id="custom-minutes-input"
+              min="1"
+              max="180"
+              placeholder="Custom"
+              aria-label="Custom minutes"
+            />
+            <button type="submit" class="btn btn-secondary btn-sm">Set</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- To-Do List Card -->
+      <section class="card todo-card" aria-labelledby="todo-heading">
+        <div class="card-header">
+          <h2 id="todo-heading">Tasks</h2>
+          <span class="task-counter" id="task-counter">0/0 done</span>
+        </div>
+
+        <form id="todo-form" class="input-row">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="Add a new task..."
+            maxlength="120"
+            autocomplete="off"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Add</button>
+        </form>
+
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="todo-empty" class="empty-state hidden">No tasks yet. Add one above to get started!</p>
+      </section>
+    </main>
+
+    <!-- Bottom Section: Quick Links -->
+    <section class="card links-card" aria-labelledby="links-heading">
+      <div class="card-header">
+        <h2 id="links-heading">Quick Links</h2>
+      </div>
+
+      <form id="link-form" class="link-form">
+        <input
+          type="text"
+          id="link-name-input"
+          placeholder="Link name"
+          maxlength="30"
+          autocomplete="off"
+          required
+        />
+        <input
+          type="text"
+          id="link-url-input"
+          placeholder="URL (e.g. github.com)"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Add Link</button>
+      </form>
+
+      <div id="links-list" class="links-list"></div>
+      <p id="links-empty" class="empty-state hidden">No quick links saved yet.</p>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
